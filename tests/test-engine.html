@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Calculation Engine Tests | ScholarScale</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    .test-pass { color: #0f6a5b; font-weight: 700; }
+    .test-fail { color: #9e2a2b; font-weight: 700; }
+    .summary-banner { padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.25rem; font-weight: 600; }
+    .summary-ok { background: #edf6f4; border: 1px solid #b6d9d2; color: #0b4a40; }
+    .summary-err { background: #fdf0ef; border: 1px solid #ebc2c2; color: #7d1f20; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="section">
+    <div class="container">
+      <h1>Calculation Engine Automated Tests</h1>
+      <p style="margin-bottom:1rem;">Verifies weighted GPA/CGPA math, validation rules, edge cases, and policy-specific conversions directly against <code>calculator-engine.js</code> and <code>grading-data.js</code>.</p>
+      <div id="test-summary"></div>
+      <div class="calc-panel" style="padding:0;">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Test Case</th><th>Expected</th><th>Actual</th><th>Status</th></tr>
+            </thead>
+            <tbody id="test-results"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      var E = window.ScholarCalcEngine;
+      var D = window.GRADING_DATA;
+      var tbody = document.getElementById("test-results");
+      var summary = document.getElementById("test-summary");
+      var rows = [];
+      var passed = 0;
+      var failed = 0;
+
+      function assertEq(name, expected, actual) {
+        var ok = expected === actual;
+        if (ok) passed++; else failed++;
+        rows.push({ name: name, expected: String(expected), actual: String(actual), ok: ok });
+      }
+
+      // 1. REQUIRED PROMPT CALCULATION TEST
+      var req = E.calculateWeightedCourses([
+        { name: "Course A", gradePoint: 4.0, credits: 3 },
+        { name: "Course B", gradePoint: 3.0, credits: 3 },
+        { name: "Course C", gradePoint: 3.7, credits: 2 }
+      ], { maxScale: 4.0, decimals: 2 });
+      assertEq("Required Test — Weighted GPA (28.4 / 8)", "3.55", req.formatted);
+      assertEq("Required Test — Total Credits", 8, req.totalCredits);
+      assertEq("Required Test — Total Weighted Points", 28.4, req.totalWeightedPoints);
+
+      // 2. Empty row skipped properly
+      var skipEmpty = E.calculateWeightedCourses([
+        { name: "Course A", gradePoint: 4.0, credits: 3 },
+        { name: "", gradePoint: "", credits: "" },
+        { name: "Course B", gradePoint: 3.0, credits: 3 }
+      ], { maxScale: 4.0 });
+      assertEq("Skip completely empty row", "3.50", skipEmpty.formatted);
+      assertEq("Skipped count tracked", 1, skipEmpty.skippedCount);
+
+      // 3. Excluded repeated course ignored
+      var excl = E.calculateWeightedCourses([
+        { name: "Math (Old F)", gradePoint: 0.0, credits: 3, excluded: true },
+        { name: "Math (Retake A)", gradePoint: 4.0, credits: 3, excluded: false },
+        { name: "Physics", gradePoint: 3.0, credits: 3 }
+      ], { maxScale: 4.0 });
+      assertEq("Excluded course omitted from GPA", "3.50", excl.formatted);
+      assertEq("Excluded count tracked", 1, excl.excludedCount);
+
+      // 4. Reject negative / zero credit hours
+      var zeroCr = E.calculateWeightedCourses([{ gradePoint: 3.0, credits: 0 }], { maxScale: 4.0 });
+      assertEq("Reject zero credits", false, zeroCr.ok);
+      var negCr = E.calculateWeightedCourses([{ gradePoint: 3.0, credits: -3 }], { maxScale: 4.0 });
+      assertEq("Reject negative credits", false, negCr.ok);
+
+      // 5. Reject out-of-range grade point
+      var overScale = E.calculateWeightedCourses([{ gradePoint: 4.5, credits: 3 }], { maxScale: 4.0 });
+      assertEq("Reject grade point > maxScale (4.0)", false, overScale.ok);
+
+      // 6. All empty rows rejected (prevents division by zero)
+      var allEmpty = E.calculateWeightedCourses([{ gradePoint: "", credits: "" }], { maxScale: 4.0 });
+      assertEq("Prevent division by zero (all empty)", false, allEmpty.ok);
+
+      // 7. Semester-based weighted CGPA (NOT simple average!)
+      var sem = E.calculateWeightedSemesters([
+        { name: "Sem 1", sgpa: 3.0, credits: 12 },
+        { name: "Sem 2", sgpa: 4.0, credits: 18 }
+      ], { maxScale: 4.0 });
+      // (36 + 72) / 30 = 108 / 30 = 3.60 (simple average would wrongly be 3.50)
+      assertEq("Semester weighted CGPA (108 / 30 = 3.60)", "3.60", sem.formatted);
+
+      // 8. India VTU: (8.20 - 0.75) * 10 = 74.50%
+      var vtu = E.convertCgpaToPercentage(8.20, D.getPolicyById("in-vtu"));
+      assertEq("VTU Official CGPA→% (8.20 → 74.50%)", "74.50%", vtu.formattedPercentage);
+      assertEq("VTU status is official", "official", vtu.status);
+
+      // 9. India Mumbai Univ 7.25: (7.25 * 8.0) + 11 = 69.00%
+      var muEng = E.convertCgpaToPercentage(8.0, D.getPolicyById("in-mumbai-eng"));
+      assertEq("Mumbai Univ 7.25 (8.0 → 69.00%)", "69.00%", muEng.formattedPercentage);
+
+      // 10. India Mumbai Univ 7.1: (7.1 * 8.0) + 11 = 67.80%
+      var muGen = E.convertCgpaToPercentage(8.0, D.getPolicyById("in-mumbai-gen"));
+      assertEq("Mumbai Univ 7.1 (8.0 → 67.80%)", "67.80%", muGen.formattedPercentage);
+
+      // 11. India CBSE: 8.6 * 9.5 = 81.70%
+      var cbse = E.convertCgpaToPercentage(8.6, D.getPolicyById("in-cbse-95"));
+      assertEq("CBSE 9.5 (8.6 → 81.70%)", "81.70%", cbse.formattedPercentage);
+
+      // 12. Pakistan NUST unavailable relative grading
+      var nust = E.convertCgpaToPercentage(3.5, D.getPolicyById("pk-nust"));
+      assertEq("NUST CGPA→% properly unavailable", true, nust.unavailable === true && nust.ok === false);
+
+      // 13. Percentage bounds validation
+      var badPct1 = E.convertPercentageToCgpa(105, D.getPolicyById("bd-ugc"));
+      assertEq("Reject percentage > 100", false, badPct1.ok);
+      var badPct2 = E.convertPercentageToCgpa(-5, D.getPolicyById("bd-ugc"));
+      assertEq("Reject percentage < 0", false, badPct2.ok);
+
+      // 14. Bangladesh UGC band lookup: 77% → A (3.75), 80% → A+ (4.00), 39% → F (0.00)
+      var bd77 = E.convertPercentageToCgpa(77, D.getPolicyById("bd-ugc"));
+      assertEq("BD UGC 77% → A (3.75)", "3.75", bd77.formattedCgpa);
+      var bd80 = E.convertPercentageToCgpa(80, D.getPolicyById("bd-ugc"));
+      assertEq("BD UGC 80% → A+ (4.00)", "4.00", bd80.formattedCgpa);
+      var bd39 = E.convertPercentageToCgpa(39, D.getPolicyById("bd-ugc"));
+      assertEq("BD UGC 39% → F (0.00)", "0.00", bd39.formattedCgpa);
+
+      // 15. Saudi KSU 5.00 scale: F (<60%) MUST be 1.00 (not 0.00!)
+      var ksuFail = E.convertPercentageToCgpa(52, D.getPolicyById("sa-ksu-5"));
+      assertEq("Saudi KSU 52% (F) → 1.00 / 5.00", "1.00", ksuFail.formattedCgpa);
+      var ksuA = E.convertPercentageToCgpa(96, D.getPolicyById("sa-ksu-5"));
+      assertEq("Saudi KSU 96% (A+) → 5.00 / 5.00", "5.00", ksuA.formattedCgpa);
+
+      // 16. Malaysia UM vs UiTM difference on 77% (A-)
+      var um77 = E.convertPercentageToCgpa(77, D.getPolicyById("my-um"));
+      var uitm77 = E.convertPercentageToCgpa(77, D.getPolicyById("my-uitm"));
+      assertEq("Malaysia UM 77% (A-) → 3.70", "3.70", um77.formattedCgpa);
+      assertEq("Malaysia UiTM 77% (A-) → 3.67", "3.67", uitm77.formattedCgpa);
+
+      // 17. Canada UofT vs McGill on 76%
+      var uoft76 = E.convertPercentageToCgpa(76, D.getPolicyById("ca-uoft"));
+      var mcgill76 = E.convertPercentageToCgpa(76, D.getPolicyById("ca-mcgill"));
+      assertEq("Canada UofT 76% (B) → 3.00", "3.00", uoft76.formattedCgpa);
+      assertEq("Canada McGill 76% (B+) → 3.30", "3.30", mcgill76.formattedCgpa);
+
+      // 18. Australia 7-point scale: 85% → HD (7.00), 60% → P (4.00)
+      var au85 = E.convertPercentageToCgpa(85, D.getPolicyById("au-7point"));
+      assertEq("Australia 7-pt 85% (HD) → 7.00", "7.00", au85.formattedCgpa);
+
+      // 19. UK Honours percentage band: 72% → First-Class
+      var uk72 = E.convertPercentageToCgpa(72, D.getPolicyById("uk-honours"));
+      assertEq("UK Honours 72% → First-Class", "First-Class (1st)", uk72.letter);
+
+      // Render results
+      tbody.innerHTML = rows.map(function (r, idx) {
+        return "<tr>" +
+          '<td class="num">' + (idx + 1) + "</td>" +
+          "<td>" + r.name + "</td>" +
+          '<td class="tabular">' + r.expected + "</td>" +
+          '<td class="tabular">' + r.actual + "</td>" +
+          '<td class="' + (r.ok ? "test-pass" : "test-fail") + '">' + (r.ok ? "PASS" : "FAIL") + "</td>" +
+          "</tr>";
+      }).join("");
+
+      summary.className = "summary-banner " + (failed === 0 ? "summary-ok" : "summary-err");
+      summary.textContent = (failed === 0 ? "ALL TESTS PASSED: " : "TESTS FAILED: ") +
+        passed + " passed, " + failed + " failed out of " + rows.length + " assertions.";
+      window.__TEST_SUMMARY__ = { total: rows.length, passed: passed, failed: failed };
+    })();
+  </script>
+</body>
+</html>

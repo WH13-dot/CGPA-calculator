@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage to CGPA Calculator — Grade Band &amp; Formula Converter | ScholarScale</title>
+  <meta name="description" content="Convert your percentage into CGPA or grade point using documented university grading tables and official inverse formulas with clear official vs. estimated labels.">
+  <link rel="canonical" href="https://scholarscale.example/percentage-to-cgpa/">
+  <meta property="og:title" content="Percentage to CGPA Calculator | ScholarScale">
+  <meta property="og:description" content="Convert percentages accurately using verified grade-boundary tables across 10 countries.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Percentage to CGPA</span>
+        </nav>
+        <h1>Percentage to CGPA Calculator</h1>
+        <p class="page-lead">Convert your percentage (0–100%) into a grade point or CGPA using the selected grading system's documented table or formula.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" data-calculator="pct-to-cgpa">
+      <div class="container">
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <form id="pct-cgpa-form" novalidate>
+              <div class="policy-bar">
+                <div class="field-group">
+                  <label class="field-label" for="calc-country">Country</label>
+                  <select id="calc-country" class="field-control"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="calc-policy">University / Grading System</label>
+                  <select id="calc-policy" class="field-control"></select>
+                </div>
+              </div>
+
+              <div id="policy-notice" class="notice notice-info"></div>
+              <div id="calc-error" role="alert" hidden></div>
+
+              <div class="field-group" style="max-width:340px;">
+                <label class="field-label" for="input-percentage">Percentage Obtained (%)</label>
+                <input type="number" id="input-percentage" class="field-control tabular" step="0.01" min="0" max="100" placeholder="e.g. 82.5" required>
+                <span class="field-hint">Enter a valid percentage between 0 and 100.</span>
+              </div>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Convert to CGPA</button>
+                <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="result-panel" aria-live="polite" aria-label="CGPA conversion result">
+            <div id="result-output">
+              <div class="result-empty">Select your country and grading system, enter your percentage (0–100), and click <strong>Convert to CGPA</strong>.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="prose">
+          <h2>Why Percentage to CGPA Isn't Always a Simple Division</h2>
+          <p>Most universities assign discrete letter grades to percentage intervals rather than using a straight line. For example:</p>
+          <ul>
+            <li><strong>Bangladesh UGC:</strong> 80% and above earns A+ (4.00); 75% to below 80% earns A (3.75).</li>
+            <li><strong>Saudi Arabia (KSU 5.00):</strong> 95–100% earns A+ (5.00), 90–94.99% earns A (4.75), and below 60% earns F (1.00 — not 0.00).</li>
+            <li><strong>UK Honours:</strong> 70%+ corresponds to First-Class Honours; 60–69% corresponds to Upper Second-Class (2:1).</li>
+          </ul>
+          <p>Where an institution uses a published grade table, this calculator matches your percentage directly to that grade band. Where relative grading makes universal conversion impossible, we communicate that limitation clearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section related-section">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:1rem;">Related Academic Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/cgpa-to-percentage/"><div><h3>CGPA to Percentage</h3><p>Convert CGPA into a percentage using documented formulas.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/cgpa-calculator/"><div><h3>CGPA Calculator</h3><p>Calculate cumulative GPA from courses or semesters.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/gpa-calculator/"><div><h3>GPA Calculator</h3><p>Calculate a single semester's GPA from course grades.</p></div><span>Open tool →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/calculators.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator — Semester Credit-Weighted GPA | ScholarScale</title>
+  <meta name="description" content="Calculate your semester GPA accurately using course grades and credit hours across 4.0, 5.0, 7.0, and 10.0 university grading scales with full breakdowns.">
+  <link rel="canonical" href="https://scholarscale.example/gpa-calculator/">
+  <meta property="og:title" content="GPA Calculator | ScholarScale">
+  <meta property="og:description" content="Instant credit-weighted semester GPA calculator with transparent grade-point breakdowns.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">GPA Calculator</span>
+        </nav>
+        <h1>GPA Calculator</h1>
+        <p class="page-lead">Calculate your semester Grade Point Average (SGPA) using course grades and credit hours under your selected grading system.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" data-calculator="gpa">
+      <div class="container">
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="policy-bar">
+              <div class="field-group">
+                <label class="field-label" for="calc-country">Country</label>
+                <select id="calc-country" class="field-control"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-policy">University / Grading System</label>
+                <select id="calc-policy" class="field-control"></select>
+              </div>
+            </div>
+
+            <div id="policy-notice" class="notice notice-info"></div>
+
+            <div class="inline-options">
+              <span class="field-label">Grade Input Mode:</span>
+              <div class="radio-group">
+                <label><input type="radio" name="grade-input-mode" value="letter" checked> Letter Grade</label>
+                <label><input type="radio" name="grade-input-mode" value="points"> Numeric Grade Point</label>
+              </div>
+            </div>
+
+            <div id="calc-error" role="alert" hidden></div>
+
+            <div class="rows-head course-head" aria-hidden="true">
+              <span>Course Name (Optional)</span>
+              <span>Grade / Point</span>
+              <span>Credit Hours</span>
+              <span></span>
+            </div>
+            <div id="course-rows"></div>
+
+            <div class="calc-actions">
+              <button type="button" id="add-course-btn" class="btn btn-outline">+ Add Course</button>
+              <button type="button" id="calc-gpa-btn" class="btn btn-primary">Calculate GPA</button>
+              <button type="button" id="reset-gpa-btn" class="btn btn-ghost">Reset</button>
+            </div>
+
+            <div id="breakdown-output"></div>
+          </div>
+
+          <aside class="result-panel" aria-live="polite" aria-label="GPA calculation result">
+            <div id="result-output">
+              <div class="result-empty">Enter your course grades and credit hours, then click <strong>Calculate GPA</strong> to see your semester GPA and weighted points.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="prose">
+          <h2>Weighted GPA Formula &amp; Worked Example</h2>
+          <div class="formula-box">GPA = Σ (Grade Points × Credit Hours) ÷ Total Credit Hours</div>
+          <p>For example, on a 4.00 scale:</p>
+          <ul>
+            <li>Course A: 4.0 × 3 credits = 12.0 weighted points</li>
+            <li>Course B: 3.0 × 3 credits = 9.0 weighted points</li>
+            <li>Course C: 3.7 × 2 credits = 7.4 weighted points</li>
+          </ul>
+          <p>Total weighted points = <strong>28.4</strong>, total credit hours = <strong>8</strong>, giving <strong>28.4 ÷ 8 = 3.55 GPA</strong>. Note that courses with higher credit hours carry proportionally more weight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section related-section">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:1rem;">Related Academic Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/cgpa-calculator/"><div><h3>CGPA Calculator</h3><p>Combine multiple courses or semesters into a cumulative GPA.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/cgpa-to-percentage/"><div><h3>CGPA to Percentage</h3><p>Convert CGPA into a percentage under selected grading policies.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/percentage-to-cgpa/"><div><h3>Percentage to CGPA</h3><p>Convert percentage marks into grade points or CGPA.</p></div><span>Open tool →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/calculators.js"></script>
+</body>
+</html>

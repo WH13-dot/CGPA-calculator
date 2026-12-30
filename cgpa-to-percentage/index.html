@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA to Percentage Calculator — Policy-Based Converter | ScholarScale</title>
+  <meta name="description" content="Convert CGPA to percentage using documented university formulas (VTU, Mumbai University, CBSE 9.5) or clearly labeled proportional estimates.">
+  <link rel="canonical" href="https://scholarscale.example/cgpa-to-percentage/">
+  <meta property="og:title" content="CGPA to Percentage Calculator | ScholarScale">
+  <meta property="og:description" content="Transparent CGPA-to-percentage converter distinguishing official formulas from estimates and relative grading.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">CGPA to Percentage</span>
+        </nav>
+        <h1>CGPA to Percentage Calculator</h1>
+        <p class="page-lead">Convert your CGPA into a percentage using your university's documented conversion policy. Every result states whether it is official-policy-based or an estimate.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" data-calculator="cgpa-to-pct">
+      <div class="container">
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <form id="cgpa-pct-form" novalidate>
+              <div class="policy-bar">
+                <div class="field-group">
+                  <label class="field-label" for="calc-country">Country</label>
+                  <select id="calc-country" class="field-control"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="calc-policy">University / Grading System</label>
+                  <select id="calc-policy" class="field-control"></select>
+                </div>
+              </div>
+
+              <div id="policy-notice" class="notice notice-info"></div>
+              <div id="calc-error" role="alert" hidden></div>
+
+              <div class="policy-bar" style="border-bottom:0;margin-bottom:0.5rem;padding-bottom:0;">
+                <div class="field-group">
+                  <label class="field-label" for="input-cgpa">CGPA Obtained</label>
+                  <input type="number" id="input-cgpa" class="field-control tabular" step="0.01" min="0" max="10" placeholder="e.g. 3.50" required>
+                  <span class="field-hint">Enter a value between 0 and the maximum scale shown.</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-max-scale">Maximum CGPA Scale</label>
+                  <input type="text" id="input-max-scale" class="field-control tabular" readonly value="4.00" aria-readonly="true">
+                  <span class="field-hint">Set automatically from the selected grading policy.</span>
+                </div>
+              </div>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Convert to Percentage</button>
+                <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="result-panel" aria-live="polite" aria-label="Percentage conversion result">
+            <div id="result-output">
+              <div class="result-empty">Select your country and university policy, enter your CGPA, and click <strong>Convert to Percentage</strong>.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="prose">
+          <h2>Why Different Universities Use Different Formulas</h2>
+          <p>There is no single global equation converting CGPA to percentage. Applying the wrong multiplier can misstate your academic score on scholarship or job applications:</p>
+          <ul>
+            <li><strong>VTU (India, 10.0 CBCS):</strong> <code>(CGPA − 0.75) × 10</code></li>
+            <li><strong>University of Mumbai (CBCS Circular 2018):</strong> <code>(7.25 × CGPA) + 11</code> (general CBCS circulars also cite <code>(7.1 × CGPA) + 11</code>)</li>
+            <li><strong>CBSE Class 10 (CCE):</strong> <code>CGPA × 9.5</code></li>
+            <li><strong>Relative Grading Universities (e.g., NUST):</strong> No fixed official formula exists, so the calculator marks conversion as unavailable rather than inventing a number.</li>
+          </ul>
+          <p>Always check the reverse side of your official transcript or request a conversion certificate from your Controller of Examinations for formal submissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section related-section">
+      <div class="container">
+        <h2 style="font-size:1.45rem;margin-bottom:1rem;">Related Academic Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/percentage-to-cgpa/"><div><h3>Percentage to CGPA</h3><p>Convert a percentage mark into CGPA using verified grade tables.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/cgpa-calculator/"><div><h3>CGPA Calculator</h3><p>Calculate cumulative GPA from courses or semester results.</p></div><span>Open tool →</span></a>
+          <a class="related-card" href="/gpa-calculator/"><div><h3>GPA Calculator</h3><p>Calculate a single semester's GPA from course grades.</p></div><span>Open tool →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/calculators.js"></script>
+</body>
+</html>

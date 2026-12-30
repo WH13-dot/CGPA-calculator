@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Engine Automated Tests — GradeLedger</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    .test-pass { color: #0D6B6B; font-weight: 700; }
+    .test-fail { color: #991B1B; font-weight: 700; }
+    .test-summary { padding: 14px 18px; border-radius: 6px; margin-bottom: 18px; font-weight: 700; }
+    .test-summary.ok { background: #E6F3F3; color: #0A5454; border: 1px solid #B3DADA; }
+    .test-summary.err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+  </style>
+</head>
+<body>
+  <main class="container" style="padding: 36px 20px;">
+    <h1>Calculator Engine Automated Test Suite</h1>
+    <p>Verifies exact math accuracy, validation rules, edge cases, and policy-specific conversion formulas.</p>
+    <div id="test-summary" class="test-summary">Running tests...</div>
+    <div class="breakdown-wrap">
+      <div class="table-scroll">
+        <table class="data-table" id="test-results">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Test Case</th>
+              <th>Status</th>
+              <th>Expected</th>
+              <th>Actual</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script>
+    (function () {
+      const E = window.CalculatorEngine;
+      const P = window.GRADING_DATA.POLICIES;
+      const results = [];
+
+      function assertEq(name, actual, expected) {
+        const pass = actual === expected;
+        results.push({ name, pass, expected: String(expected), actual: String(actual) });
+      }
+
+      // 1. REQUIRED CALCULATION TEST
+      const reqTest = E.calculateWeightedCourses(
+        [
+          { name: "Course A", gradePoints: 4.0, credits: 3 },
+          { name: "Course B", gradePoints: 3.0, credits: 3 },
+          { name: "Course C", gradePoints: 3.7, credits: 2 },
+        ],
+        { maxScale: 4.0 }
+      );
+      assertEq("Required test: ok", reqTest.ok, true);
+      assertEq("Required test: totalQualityPoints = 28.4", reqTest.totalQualityPoints, 28.4);
+      assertEq("Required test: totalCredits = 8", reqTest.totalCredits, 8);
+      assertEq("Required test: GPA = 3.55", reqTest.gpa, 3.55);
+
+      // 2. Empty row skipped cleanly
+      const skipEmpty = E.calculateWeightedCourses(
+        [
+          { name: "Course 1", gradePoints: 3.5, credits: 4 },
+          { name: "", gradePoints: "", credits: "" },
+          { name: "Course 2", gradePoints: 4.0, credits: 2 },
+        ],
+        { maxScale: 4.0 }
+      );
+      assertEq("Skips blank row cleanly (22/6 = 3.67)", skipEmpty.gpa, 3.67);
+      assertEq("Counts only non-empty courses", skipEmpty.courseCount, 2);
+
+      // 3. Reject negative / zero credit hours
+      assertEq("Rejects zero credits", E.calculateWeightedCourses([{ gradePoints: 3.0, credits: 0 }]).ok, false);
+      assertEq("Rejects negative credits", E.calculateWeightedCourses([{ gradePoints: 3.0, credits: -3 }]).ok, false);
+
+      // 4. Reject out-of-range grade point
+      assertEq("Rejects grade > 4.0 on 4.0 scale", E.calculateWeightedCourses([{ gradePoints: 4.5, credits: 3 }], { maxScale: 4.0 }).ok, false);
+      assertEq("Rejects negative grade point", E.calculateWeightedCourses([{ gradePoints: -1, credits: 3 }], { maxScale: 4.0 }).ok, false);
+
+      // 5. Reject all empty inputs (division by zero protection)
+      assertEq("Rejects all-empty course rows", E.calculateWeightedCourses([{ gradePoints: "", credits: "" }]).ok, false);
+
+      // 6. Semester-based weighted CGPA (NOT simple average!)
+      const semTest = E.calculateWeightedSemesters(
+        [
+          { name: "Sem 1", sgpa: 3.0, credits: 12 },
+          { name: "Sem 2", sgpa: 4.0, credits: 18 },
+        ],
+        { maxScale: 4.0 }
+      );
+      assertEq("Semester weighted CGPA (108/30 = 3.6)", semTest.gpa, 3.6);
+      assertEq("Semester total credits = 30", semTest.totalCredits, 30);
+
+      // 7. KSU 5.0 scale (F = 1.00)
+      const ksuTest = E.calculateWeightedCourses(
+        [
+          { name: "Math", gradePoints: 5.0, credits: 3 },
+          { name: "Physics", gradePoints: 1.0, credits: 3 },
+        ],
+        { maxScale: 5.0, minScale: 1.0 }
+      );
+      assertEq("KSU 5.0 scale weighted average (18/6 = 3.0)", ksuTest.gpa, 3.0);
+      assertEq("KSU standing at 4.6 = Excellent", E.getStandingLabel(4.6, "sa-ksu-5").startsWith("Excellent"), true);
+
+      // 8. India VTU official formula (CGPA - 0.75) * 10
+      const vtu = E.convertCgpaToPercentage(8.0, P["in-vtu-10"]);
+      assertEq("VTU 8.0 CGPA -> 72.5%", vtu.percentage, 72.5);
+      const vtuRev = E.convertPercentageToCgpa(72.5, P["in-vtu-10"]);
+      assertEq("VTU 72.5% -> 8.0 CGPA", vtuRev.cgpa, 8.0);
+
+      // 9. India UGC × 9.5 reference
+      const ugc = E.convertCgpaToPercentage(8.0, P["in-ugc-10"]);
+      assertEq("UGC 8.0 CGPA * 9.5 -> 76%", ugc.percentage, 76);
+      assertEq("UGC CGPA->% status is estimated", ugc.status, "estimated");
+
+      // 10. Mumbai University General (2018): 7.25 * CGPA + 11
+      const muGen = E.convertCgpaToPercentage(8.0, P["in-mu-general-10"]);
+      assertEq("MU General 8.0 -> 69%", muGen.percentage, 69);
+
+      // 11. Mumbai University Engineering piecewise
+      const muLow = E.convertCgpaToPercentage(6.0, P["in-mu-eng-10"]);
+      const muHigh = E.convertCgpaToPercentage(8.0, P["in-mu-eng-10"]);
+      assertEq("MU Eng 6.0 (<7) -> 54.6%", muLow.percentage, 54.6);
+      assertEq("MU Eng 8.0 (>=7) -> 71.2%", muHigh.percentage, 71.2);
+
+      // 12. NUST relative grading refuses fake percentage conversion
+      const nust = E.convertCgpaToPercentage(3.5, P["pk-nust-4"]);
+      assertEq("NUST CGPA->% marked unavailable", nust.unavailable, true);
+      assertEq("NUST CGPA->% ok=false", nust.ok, false);
+
+      // 13. Percentage bounds 0-100
+      assertEq("Rejects percentage > 100", E.convertPercentageToCgpa(105, P["pk-hec-4"]).ok, false);
+      assertEq("Rejects percentage < 0", E.convertPercentageToCgpa(-5, P["pk-hec-4"]).ok, false);
+
+      // 14. Band lookup accuracy
+      const bd = E.convertPercentageToCgpa(82, P["bd-ugc-4"]);
+      assertEq("Bangladesh UGC 82% -> 4.00 (A+)", bd.cgpa, 4.0);
+      const uoft = E.convertPercentageToCgpa(87, P["ca-uoft-4"]);
+      assertEq("U of T OMSAS 87% -> 3.90 (A)", uoft.cgpa, 3.9);
+      const mcgill = E.convertPercentageToCgpa(87, P["ca-mcgill-4"]);
+      assertEq("McGill 87% -> 4.00 (A)", mcgill.cgpa, 4.0);
+      const um = E.convertPercentageToCgpa(76, P["my-um-4"]);
+      assertEq("Universiti Malaya 76% -> 3.70 (A-)", um.cgpa, 3.7);
+      const uq = E.convertPercentageToCgpa(78, P["au-uq-7"]);
+      assertEq("UQ 7-point 78% -> 6.00 (D)", uq.cgpa, 6.0);
+      const ksuP = E.convertPercentageToCgpa(55, P["sa-ksu-5"]);
+      assertEq("KSU 55% -> F = 1.00", ksuP.cgpa, 1.0);
+      const usP = E.convertPercentageToCgpa(91, P["us-standard-4"]);
+      assertEq("US Standard 91% -> 3.70 (A-)", usP.cgpa, 3.7);
+
+      // 15. Division / clamping safety
+      const ugcMax = E.convertCgpaToPercentage(10.0, P["in-ugc-10"]);
+      assertEq("UGC 10.0 * 9.5 = 95%", ugcMax.percentage, 95);
+      const muMax = E.convertCgpaToPercentage(10.0, P["in-mu-general-10"]);
+      assertEq("MU General 10.0 clamped to 100%", muMax.percentage, 100);
+
+      // Render table
+      const tbody = document.querySelector("#test-results tbody");
+      let passed = 0;
+      tbody.innerHTML = results
+        .map(function (r, idx) {
+          if (r.pass) passed++;
+          return (
+            "<tr><td class='tabular'>" + (idx + 1) + "</td>" +
+            "<td>" + r.name + "</td>" +
+            '<td class="' + (r.pass ? "test-pass" : "test-fail") + '">' + (r.pass ? "PASS" : "FAIL") + "</td>" +
+            "<td class='tabular'>" + r.expected + "</td>" +
+            "<td class='tabular'>" + r.actual + "</td></tr>"
+          );
+        })
+        .join("");
+
+      const summary = document.getElementById("test-summary");
+      const allPassed = passed === results.length;
+      summary.className = "test-summary " + (allPassed ? "ok" : "err");
+      summary.textContent = passed + " / " + results.length + " automated tests passed" + (allPassed ? " — ALL CHECKS GREEN." : " — REVIEW FAILURES BELOW.");
+      document.title = (allPassed ? "PASS " : "FAIL ") + passed + "/" + results.length + " — GradeLedger Tests";
+    })();
+  </script>
+</body>
+</html>

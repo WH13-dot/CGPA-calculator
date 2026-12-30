@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA to Percentage Calculator — University Conversion Policies | GradeLedger</title>
+  <meta name="description" content="Convert CGPA to percentage using verified university formulas (VTU/AICTE, Mumbai University, UGC × 9.5) and clearly labeled estimates across 10 countries.">
+  <link rel="canonical" href="https://gradeledger.example/cgpa-to-percentage/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CGPA to Percentage Calculator — GradeLedger">
+  <meta property="og:description" content="Convert CGPA to percentage transparently using institution-specific conversion formulas.">
+  <meta property="og:url" content="https://gradeledger.example/cgpa-to-percentage/">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-nav="cgpa-pct">
+  <div id="site-header-slot"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">CGPA to Percentage Calculator</li>
+      </ol>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>CGPA to Percentage Calculator</h1>
+        <p>Convert your CGPA into a percentage using the selected university or grading system's documented conversion policy. Estimated conversions are clearly distinguished from official formulas.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-panel-header">
+              <h2>Conversion Settings</h2>
+              <p>Different universities apply different conversion methods. Select the exact policy matching your transcript.</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="c2p-country">Country</label>
+                <select id="c2p-country" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c2p-policy">University / Grading System</label>
+                <select id="c2p-policy" class="form-control"></select>
+              </div>
+            </div>
+
+            <div id="c2p-policy-box" class="policy-box"></div>
+            <div id="c2p-error-box" class="alert alert-error" role="alert" hidden></div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="c2p-input">CGPA Obtained</label>
+                <input type="number" id="c2p-input" class="form-control tabular" step="0.01" min="0" placeholder="e.g. 3.55">
+              </div>
+              <div class="form-group" id="c2p-max-scale-group">
+                <label class="form-label" for="c2p-max-scale">Maximum CGPA Scale</label>
+                <input type="number" id="c2p-max-scale" class="form-control tabular" step="0.1" min="1" value="4.00">
+                <span class="form-help">Editable only for linear proportional scales.</span>
+              </div>
+            </div>
+
+            <div class="calc-actions-bar">
+              <div class="calc-actions-left">
+                <button type="button" id="c2p-reset-btn" class="btn btn-ghost">Reset</button>
+              </div>
+              <div class="calc-actions-right">
+                <button type="button" id="c2p-calc-btn" class="btn btn-primary">Convert to Percentage</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="result-panel-head">
+              <div class="result-eyebrow">Converted Percentage</div>
+              <div class="result-value-row">
+                <span id="c2p-result-value" class="result-value">—</span>
+                <span id="c2p-result-denom" class="result-scale-denom">%</span>
+              </div>
+              <div id="c2p-result-standing" class="result-classification"></div>
+            </div>
+            <div id="c2p-result-body" class="result-panel-body">
+              <div class="result-empty">Select your country and university policy, enter your CGPA, and click <strong>Convert to Percentage</strong>.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container container-narrow prose">
+        <h2>Verified Conversion Formulas Included</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Policy / Institution</th>
+                <th>Formula</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VTU / AICTE (India, 10-point)</td>
+                <td class="tabular">(CGPA &minus; 0.75) &times; 10</td>
+                <td><span class="badge badge-official">Official-Policy-Based</span></td>
+              </tr>
+              <tr>
+                <td>Mumbai University — General CBCS (2018)</td>
+                <td class="tabular">(7.25 &times; CGPA) + 11</td>
+                <td><span class="badge badge-official">Official-Policy-Based</span></td>
+              </tr>
+              <tr>
+                <td>Mumbai University — Engineering</td>
+                <td class="tabular">&lt;7: (7.1 &times; CGPA) + 12 | &ge;7: (7.4 &times; CGPA) + 12</td>
+                <td><span class="badge badge-official">Official-Policy-Based</span></td>
+              </tr>
+              <tr>
+                <td>UGC / CBSE Reference (India, 10-point)</td>
+                <td class="tabular">CGPA &times; 9.5</td>
+                <td><span class="badge badge-estimated">Reference Estimate</span></td>
+              </tr>
+              <tr>
+                <td>NUST (Pakistan), U of T, McGill, UQ, UK</td>
+                <td>No universal reverse formula</td>
+                <td><span class="badge badge-neutral">Unavailable</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px;">For admissions, visas, or employment applications requiring verified percentages, always obtain an official conversion certificate or equivalence letter directly from your university registrar.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact related-section">
+      <div class="container">
+        <h2>Related Calculators</h2>
+        <div class="related-tools-grid">
+          <a href="/percentage-to-cgpa/" class="related-tool-card">
+            <h3>Percentage to CGPA</h3>
+            <p>Convert a percentage mark into CGPA using verified tables or formulas.</p>
+            <span class="related-tool-cta">Convert to CGPA &rarr;</span>
+          </a>
+          <a href="/cgpa-calculator/" class="related-tool-card">
+            <h3>CGPA Calculator</h3>
+            <p>Compute cumulative GPA directly from courses or semesters.</p>
+            <span class="related-tool-cta">Open CGPA Calculator &rarr;</span>
+          </a>
+          <a href="/gpa-calculator/" class="related-tool-card">
+            <h3>GPA Calculator</h3>
+            <p>Calculate single-term GPA weighted by course credits.</p>
+            <span class="related-tool-cta">Open GPA Calculator &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/pages/cgpa-to-pct-page.js"></script>
+</body>
+</html>

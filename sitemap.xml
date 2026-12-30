@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gradeledger.example/</loc><priority>1.0</priority></url>
+  <url><loc>https://gradeledger.example/cgpa-calculator/</loc><priority>0.95</priority></url>
+  <url><loc>https://gradeledger.example/gpa-calculator/</loc><priority>0.95</priority></url>
+  <url><loc>https://gradeledger.example/cgpa-to-percentage/</loc><priority>0.95</priority></url>
+  <url><loc>https://gradeledger.example/percentage-to-cgpa/</loc><priority>0.95</priority></url>
+  <url><loc>https://gradeledger.example/countries/</loc><priority>0.85</priority></url>
+  <url><loc>https://gradeledger.example/countries/pakistan/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/india/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/united-states/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/united-kingdom/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/canada/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/bangladesh/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/australia/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/united-arab-emirates/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/saudi-arabia/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/countries/malaysia/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/guides/</loc><priority>0.8</priority></url>
+  <url><loc>https://gradeledger.example/guides/what-is-cgpa/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/what-is-gpa/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/what-is-sgpa/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/difference-between-gpa-and-cgpa/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/what-are-credit-hours/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/how-is-cgpa-calculated/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/how-is-gpa-calculated/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/guides/university-grading-systems/</loc><priority>0.75</priority></url>
+  <url><loc>https://gradeledger.example/about/</loc><priority>0.6</priority></url>
+  <url><loc>https://gradeledger.example/contact/</loc><priority>0.6</priority></url>
+  <url><loc>https://gradeledger.example/privacy-policy/</loc><priority>0.4</priority></url>
+  <url><loc>https://gradeledger.example/terms/</loc><priority>0.4</priority></url>
+  <url><loc>https://gradeledger.example/disclaimer/</loc><priority>0.4</priority></url>
+</urlset>

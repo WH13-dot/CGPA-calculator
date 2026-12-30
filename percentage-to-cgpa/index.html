@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage to CGPA Calculator — Verified Grading Tables | GradeLedger</title>
+  <meta name="description" content="Convert your percentage into CGPA or GPA using verified grade boundary tables (HEC, UGC Bangladesh, KSU, U of T, McGill, UM, US 4.0) or official inverse formulas.">
+  <link rel="canonical" href="https://gradeledger.example/percentage-to-cgpa/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percentage to CGPA Calculator — GradeLedger">
+  <meta property="og:description" content="Convert percentage marks to CGPA using institution-specific grade tables and documented formulas.">
+  <meta property="og:url" content="https://gradeledger.example/percentage-to-cgpa/">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-nav="pct-cgpa">
+  <div id="site-header-slot"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">Percentage to CGPA Calculator</li>
+      </ol>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>Percentage to CGPA Calculator</h1>
+        <p>Convert a percentage score (0–100%) into CGPA or grade points using the selected university's verified grading table or documented inverse formula.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="calc-layout">
+          <div>
+            <div class="calc-panel">
+              <div class="calc-panel-header">
+                <h2>Enter Percentage Details</h2>
+                <p>Percentage-to-CGPA conversion is not always a simple linear reverse. Select the grading policy that matches your transcript.</p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="p2c-country">Country</label>
+                  <select id="p2c-country" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="p2c-policy">University / Grading System</label>
+                  <select id="p2c-policy" class="form-control"></select>
+                </div>
+              </div>
+
+              <div id="p2c-policy-box" class="policy-box"></div>
+              <div id="p2c-error-box" class="alert alert-error" role="alert" hidden></div>
+
+              <div class="form-group" style="max-width:280px;">
+                <label class="form-label" for="p2c-input">Percentage Obtained (0–100)</label>
+                <input type="number" id="p2c-input" class="form-control tabular" step="0.01" min="0" max="100" placeholder="e.g. 82">
+              </div>
+
+              <div class="calc-actions-bar">
+                <div class="calc-actions-left">
+                  <button type="button" id="p2c-reset-btn" class="btn btn-ghost">Reset</button>
+                </div>
+                <div class="calc-actions-right">
+                  <button type="button" id="p2c-calc-btn" class="btn btn-primary">Convert to CGPA</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="p2c-table-wrap" class="breakdown-wrap" hidden>
+              <div class="breakdown-head">
+                <h3>Selected Policy Grading Table</h3>
+                <span class="badge badge-info">Reference Table</span>
+              </div>
+              <div class="table-scroll">
+                <table id="p2c-ref-table" class="data-table"></table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="result-panel-head">
+              <div class="result-eyebrow">Calculated CGPA / Grade Point</div>
+              <div class="result-value-row">
+                <span id="p2c-result-value" class="result-value">—</span>
+                <span id="p2c-result-denom" class="result-scale-denom">/ 4.00</span>
+              </div>
+              <div id="p2c-result-standing" class="result-classification"></div>
+            </div>
+            <div id="p2c-result-body" class="result-panel-body">
+              <div class="result-empty">Select your country and grading policy, enter your percentage (0–100), and click <strong>Convert to CGPA</strong>.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container container-narrow prose">
+        <h2>Why Percentage-to-CGPA Uses Grade Bands</h2>
+        <p>In letter-grade universities (such as the US, Canada, Pakistan, Bangladesh, Saudi Arabia, and Malaysia), percentages map into discrete grade brackets rather than along a straight line. For example, at McGill University both 85% and 96% earn an <strong>A (4.00)</strong>, whereas at the University of Toronto 85–89% earns <strong>3.90</strong> and 90–100% earns <strong>4.00</strong>.</p>
+        <p>If you are converting an entire multi-course transcript, avoid converting only your overall average percentage—convert each individual course grade into grade points and use the <a href="/gpa-calculator/">GPA Calculator</a> or <a href="/cgpa-calculator/">CGPA Calculator</a> with credit-hour weighting.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact related-section">
+      <div class="container">
+        <h2>Related Calculators</h2>
+        <div class="related-tools-grid">
+          <a href="/cgpa-to-percentage/" class="related-tool-card">
+            <h3>CGPA to Percentage</h3>
+            <p>Convert CGPA into a percentage using your institution's policy.</p>
+            <span class="related-tool-cta">Convert to Percentage &rarr;</span>
+          </a>
+          <a href="/cgpa-calculator/" class="related-tool-card">
+            <h3>CGPA Calculator</h3>
+            <p>Calculate exact cumulative GPA from course or semester records.</p>
+            <span class="related-tool-cta">Open CGPA Calculator &rarr;</span>
+          </a>
+          <a href="/gpa-calculator/" class="related-tool-card">
+            <h3>GPA Calculator</h3>
+            <p>Calculate single-term GPA from individual courses and credits.</p>
+            <span class="related-tool-cta">Open GPA Calculator &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/pages/pct-to-cgpa-page.js"></script>
+</body>
+</html>

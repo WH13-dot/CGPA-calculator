@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator — Semester Grade Point Average | GradeLedger</title>
+  <meta name="description" content="Calculate your semester GPA from course grades and credit hours using verified international grading scales with instant weighted breakdowns.">
+  <link rel="canonical" href="https://gradeledger.example/gpa-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPA Calculator — GradeLedger">
+  <meta property="og:description" content="Instant weighted semester GPA calculator supporting 4.0, 5.0, 7.0, and 10.0 grading scales.">
+  <meta property="og:url" content="https://gradeledger.example/gpa-calculator/">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-nav="gpa">
+  <div id="site-header-slot"></div>
+
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li class="sep" aria-hidden="true">/</li>
+        <li aria-current="page">GPA Calculator</li>
+      </ol>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>GPA Calculator</h1>
+        <p>Calculate your semester Grade Point Average (GPA / SGPA) using course grades and credit hours under your selected grading scale.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="calc-layout">
+          <div>
+            <div class="calc-panel">
+              <div class="calc-panel-header">
+                <h2>Enter Semester Courses</h2>
+                <p>Select your country and grading system, add each course, and click Calculate GPA.</p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="gpa-country">Country</label>
+                  <select id="gpa-country" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="gpa-policy">University / Grading System</label>
+                  <select id="gpa-policy" class="form-control"></select>
+                </div>
+              </div>
+
+              <div id="gpa-policy-box" class="policy-box"></div>
+              <div id="gpa-error-box" class="alert alert-error" role="alert" hidden></div>
+
+              <div class="inline-toggle">
+                <span class="inline-toggle-label">Grade Input Format:</span>
+                <div class="radio-pills" role="group" aria-label="Grade input format">
+                  <button type="button" id="gpa-mode-letter" class="radio-pill active">Letter Grade</button>
+                  <button type="button" id="gpa-mode-points" class="radio-pill">Grade Points</button>
+                </div>
+              </div>
+
+              <div class="rows-header course-cols" aria-hidden="true">
+                <span>Course Name (Optional)</span>
+                <span>Grade / Points</span>
+                <span>Credits</span>
+                <span></span>
+              </div>
+              <div id="gpa-rows-container"></div>
+
+              <div class="calc-actions-bar">
+                <div class="calc-actions-left">
+                  <button type="button" id="gpa-add-btn" class="btn btn-secondary">+ Add Course</button>
+                  <button type="button" id="gpa-reset-btn" class="btn btn-ghost">Reset</button>
+                </div>
+                <div class="calc-actions-right">
+                  <button type="button" id="gpa-calc-btn" class="btn btn-primary">Calculate GPA</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="gpa-breakdown-wrap" class="breakdown-wrap" hidden>
+              <div class="breakdown-head">
+                <h3>Course-by-Course Breakdown</h3>
+                <span class="badge badge-official">Weighted GPA</span>
+              </div>
+              <div class="table-scroll">
+                <table id="gpa-breakdown-table" class="data-table"></table>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="result-panel-head">
+              <div class="result-eyebrow">Semester GPA</div>
+              <div class="result-value-row">
+                <span id="gpa-result-value" class="result-value">—</span>
+                <span id="gpa-result-denom" class="result-scale-denom">/ 4.00</span>
+              </div>
+              <div id="gpa-result-standing" class="result-classification"></div>
+            </div>
+            <div id="gpa-result-body" class="result-panel-body">
+              <div class="result-empty">Add your semester courses, choose grades (or enter grade points directly), enter credit hours, and click <strong>Calculate GPA</strong>.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container container-narrow prose">
+        <h2>Worked GPA Calculation Example</h2>
+        <p>On an illustrative 4.00 grading scale, consider three courses with different credit hours:</p>
+        <ul>
+          <li>Course A: 4.0 &times; 3 credits = <strong>12.0</strong> weighted grade points</li>
+          <li>Course B: 3.0 &times; 3 credits = <strong>9.0</strong> weighted grade points</li>
+          <li>Course C: 3.7 &times; 2 credits = <strong>7.4</strong> weighted grade points</li>
+        </ul>
+        <div class="formula-box">GPA = (12.0 + 9.0 + 7.4) &divide; (3 + 3 + 2) = 28.4 &divide; 8 = 3.55</div>
+        <p>Notice how credit weighting matters: a 3-credit course influences your GPA 50% more than a 2-credit course. (Always select your specific university's grading table rather than assuming this illustrative scale applies universally.)</p>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container container-narrow">
+        <h2>GPA Calculator FAQs</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="gpa-faq-1">
+              <span>What if a course is Pass/Fail or Withdrawn?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="gpa-faq-1" class="faq-panel" hidden>
+              <p>Non-GPA grades like W (Withdrawal), AU (Audit), I (Incomplete), or pass-only credits are normally excluded from GPA calculations. Leave them out of the calculator unless your transcript specifically assigns them quality points (like WF).</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="gpa-faq-2">
+              <span>Can I enter decimal credit hours like 1.5 or 0.5?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="gpa-faq-2" class="faq-panel" hidden>
+              <p>Yes. Decimal credit weights such as 0.5, 1.5, or 2.5 (common in Canadian half-year courses and lab courses) are fully supported.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white section-compact related-section">
+      <div class="container">
+        <h2>Related Calculators</h2>
+        <div class="related-tools-grid">
+          <a href="/cgpa-calculator/" class="related-tool-card">
+            <h3>CGPA Calculator</h3>
+            <p>Combine multiple semesters or all degree courses into a cumulative GPA.</p>
+            <span class="related-tool-cta">Open CGPA Calculator &rarr;</span>
+          </a>
+          <a href="/cgpa-to-percentage/" class="related-tool-card">
+            <h3>CGPA to Percentage</h3>
+            <p>Convert CGPA into a percentage using your institution's policy.</p>
+            <span class="related-tool-cta">Convert to Percentage &rarr;</span>
+          </a>
+          <a href="/percentage-to-cgpa/" class="related-tool-card">
+            <h3>Percentage to CGPA</h3>
+            <p>Convert percentage marks into grade points or CGPA.</p>
+            <span class="related-tool-cta">Convert to CGPA &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/grading-data.js"></script>
+  <script src="/assets/js/calculator-engine.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/pages/gpa-page.js"></script>
+</body>
+</html>
